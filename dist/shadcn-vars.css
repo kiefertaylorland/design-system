@@ -1,0 +1,55 @@
+/* Kiefer Land Design System — shadcn/ui variables as HSL triplets, for projects that read
+   them as hsl(var(--background)) (hacker-news-japan's src/app/globals.css does).
+   Replace the colour variables and --radius in that file's :root block with the :root block below.
+   Note the naming clash: shadcn's --accent is a hover surface, so the system's green maps to --primary and --ring.
+   For hacker-news-japan, also keep the last :root block at the bottom, which keeps Hacker News orange as the accent.
+   Generated from src/tokens.json by scripts/build.mjs. */
+:root {
+  --background: 0 0% 0%; /* background #000000 */
+  --foreground: 0 0% 93%; /* foreground #ededed */
+  --card: 0 0% 4%; /* surface #0a0a0a */
+  --card-foreground: 0 0% 93%; /* foreground #ededed */
+  --popover: 0 0% 8%; /* surface-raised #141414 */
+  --popover-foreground: 0 0% 93%; /* foreground #ededed */
+  --primary: 145 76% 55%; /* accent #34e37c */
+  --primary-foreground: 0 0% 0%; /* on-accent #000000 */
+  --secondary: 0 0% 8%; /* surface-raised #141414 */
+  --secondary-foreground: 0 0% 93%; /* foreground #ededed */
+  --muted: 0 0% 8%; /* surface-raised #141414 */
+  --muted-foreground: 0 0% 63%; /* foreground-muted #a1a1a1 */
+  --accent: 0 0% 8%; /* surface-raised #141414 */
+  --accent-foreground: 0 0% 93%; /* foreground #ededed */
+  --destructive: 0 100% 68%; /* danger #ff5c5c */
+  --destructive-foreground: 0 0% 0%; /* on-accent #000000 */
+  --border: 0 0% 15%; /* border #262626 */
+  --input: 0 0% 40%; /* border-strong #666666 */
+  --ring: 145 76% 55%; /* accent #34e37c */
+  --radius: 0.125rem;
+}
+.light {
+  --background: 0 0% 100%; /* background (light) #ffffff */
+  --foreground: 0 0% 4%; /* foreground (light) #0a0a0a */
+  --card: 0 0% 98%; /* surface (light) #fafafa */
+  --card-foreground: 0 0% 4%; /* foreground (light) #0a0a0a */
+  --popover: 0 0% 95%; /* surface-raised (light) #f2f2f2 */
+  --popover-foreground: 0 0% 4%; /* foreground (light) #0a0a0a */
+  --primary: 149 87% 24%; /* accent (light) #08703a */
+  --primary-foreground: 0 0% 100%; /* on-accent (light) #ffffff */
+  --secondary: 0 0% 95%; /* surface-raised (light) #f2f2f2 */
+  --secondary-foreground: 0 0% 4%; /* foreground (light) #0a0a0a */
+  --muted: 0 0% 95%; /* surface-raised (light) #f2f2f2 */
+  --muted-foreground: 0 0% 36%; /* foreground-muted (light) #5c5c5c */
+  --accent: 0 0% 95%; /* surface-raised (light) #f2f2f2 */
+  --accent-foreground: 0 0% 4%; /* foreground (light) #0a0a0a */
+  --destructive: 0 75% 44%; /* danger (light) #c41c1c */
+  --destructive-foreground: 0 0% 100%; /* on-accent (light) #ffffff */
+  --border: 0 0% 90%; /* border (light) #e5e5e5 */
+  --input: 0 0% 52%; /* border-strong (light) #858585 */
+  --ring: 149 87% 24%; /* accent (light) #08703a */
+}
+/* hacker-news-japan per-project accent */
+:root {
+  --primary: 24 100% 50%; /* accent (hn) #ff6600 */
+  --primary-foreground: 0 0% 0%; /* on-accent #000000 */
+  --ring: 24 100% 50%; /* accent (hn) #ff6600 */
+}

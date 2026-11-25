@@ -1,0 +1,44 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&display=swap">
+<style>
+html,body{margin:0;background:var(--background)}
+.cover{position:relative;width:960px;height:320px;overflow:hidden;background:var(--background);font-family:var(--font-mono)}
+.cover svg{position:absolute;inset:0;display:block}
+.accent{fill:var(--accent)}
+.ink{fill:var(--foreground)}
+.mid{fill:var(--border-strong)}
+.soft{fill:var(--foreground-muted)}
+.dot{fill:var(--border-strong)}
+.cut{fill:var(--background)}
+.text{position:absolute;left:var(--space-8);bottom:var(--space-8);max-width:440px}
+.name{margin:0;font-size:96px;line-height:.95;font-weight:600;letter-spacing:-0.04em;color:var(--foreground)}
+.tag{margin:var(--space-4) 0 0;font-size:13px;line-height:16px;color:var(--foreground-muted)}
+</style>
+</head>
+<body>
+<div class="cover">
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+<!--
+blocks: accent 144x256 (the cursor), foreground 224x96, border-strong 128x144, foreground-muted 80x144
+arrangement: one tall cursor slab with satellites on a character-cell grid, two bleeding off the right edge
+pattern: dot grid (precise, technical, mono, 4px grid) at space-6 pitch, in border-strong on the ground and cut from the grey block
+steps and radii: space-4 gaps, space-6 dot pitch, space-8 margins, radius-none throughout
+-->
+<rect class="accent" x="576" y="32" width="144" height="256"/>
+<rect class="ink" x="736" y="32" width="224" height="96"/>
+<rect class="mid" x="736" y="144" width="128" height="144"/>
+<rect class="soft" x="880" y="144" width="80" height="144"/>
+<circle class="dot" cx="504" cy="44" r="2"/><circle class="dot" cx="504" cy="68" r="2"/><circle class="dot" cx="504" cy="92" r="2"/><circle class="dot" cx="504" cy="116" r="2"/><circle class="dot" cx="504" cy="140" r="2"/><circle class="dot" cx="504" cy="164" r="2"/><circle class="dot" cx="504" cy="188" r="2"/><circle class="dot" cx="504" cy="212" r="2"/><circle class="dot" cx="504" cy="236" r="2"/><circle class="dot" cx="504" cy="260" r="2"/><circle class="dot" cx="504" cy="284" r="2"/><circle class="dot" cx="528" cy="44" r="2"/><circle class="dot" cx="528" cy="68" r="2"/><circle class="dot" cx="528" cy="92" r="2"/><circle class="dot" cx="528" cy="116" r="2"/><circle class="dot" cx="528" cy="140" r="2"/><circle class="dot" cx="528" cy="164" r="2"/><circle class="dot" cx="528" cy="188" r="2"/><circle class="dot" cx="528" cy="212" r="2"/><circle class="dot" cx="528" cy="236" r="2"/><circle class="dot" cx="528" cy="260" r="2"/><circle class="dot" cx="528" cy="284" r="2"/>
+<circle class="cut" cx="760" cy="168" r="2"/><circle class="cut" cx="760" cy="192" r="2"/><circle class="cut" cx="760" cy="216" r="2"/><circle class="cut" cx="760" cy="240" r="2"/><circle class="cut" cx="760" cy="264" r="2"/><circle class="cut" cx="784" cy="168" r="2"/><circle class="cut" cx="784" cy="192" r="2"/><circle class="cut" cx="784" cy="216" r="2"/><circle class="cut" cx="784" cy="240" r="2"/><circle class="cut" cx="784" cy="264" r="2"/><circle class="cut" cx="808" cy="168" r="2"/><circle class="cut" cx="808" cy="192" r="2"/><circle class="cut" cx="808" cy="216" r="2"/><circle class="cut" cx="808" cy="240" r="2"/><circle class="cut" cx="808" cy="264" r="2"/><circle class="cut" cx="832" cy="168" r="2"/><circle class="cut" cx="832" cy="192" r="2"/><circle class="cut" cx="832" cy="216" r="2"/><circle class="cut" cx="832" cy="240" r="2"/><circle class="cut" cx="832" cy="264" r="2"/>
+</svg>
+<div class="text">
+<p class="name">Kiefer<br>Land</p>
+<p class="tag">Terminal-forward. Monochrome. One green.</p>
+</div>
+</div>
+</body>
+</html>

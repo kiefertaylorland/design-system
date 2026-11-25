@@ -1,0 +1,27 @@
+/* Kiefer Land Design System — Tailwind CSS v4 theme. Generated from src/tokens.json by scripts/build.mjs. Import after tokens.css:
+     @import "tailwindcss";
+     @import "./tokens.css";
+     @import "./tailwind-theme.css";
+   Gives utilities such as bg-background, text-foreground-muted, border-border-strong, text-accent, font-mono.
+   Tailwind's default 4px spacing scale already matches the system's grid (p-4 = space-4 = 16px).
+   Not for shadcn projects, whose --color-accent means something else: use shadcn-vars.css there. */
+@theme inline {
+  --color-background: var(--kl-background);
+  --color-surface: var(--kl-surface);
+  --color-surface-raised: var(--kl-surface-raised);
+  --color-border: var(--kl-border);
+  --color-border-strong: var(--kl-border-strong);
+  --color-foreground: var(--kl-foreground);
+  --color-foreground-muted: var(--kl-foreground-muted);
+  --color-foreground-subtle: var(--kl-foreground-subtle);
+  --color-accent: var(--kl-accent);
+  --color-on-accent: var(--kl-on-accent);
+  --color-accent-muted: var(--kl-accent-muted);
+  --color-danger: var(--kl-danger);
+  --color-warning: var(--kl-warning);
+  --color-info: var(--kl-info);
+  --font-mono: var(--kl-font-mono);
+  --font-sans: var(--kl-font-sans);
+  --radius-sm: var(--kl-radius-sm);
+  --radius-md: var(--kl-radius-md);
+}

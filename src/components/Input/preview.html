@@ -1,0 +1,29 @@
+<!-- @dsCard group="Forms" height=212 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;600&display=swap">
+<style>html,body{margin:0;background:var(--background)}</style>
+</head>
+<body>
+<div class="kl" style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;align-items:start">
+  <div class="kl-field">
+    <label class="kl-label" for="in-search">Search</label>
+    <div class="kl-control">
+      <span class="kl-control__prompt" aria-hidden="true">&gt;</span>
+      <input class="kl-input" id="in-search" type="search" placeholder="grep posts">
+    </div>
+    <span class="kl-hint">Matches titles and tags.</span>
+  </div>
+  <div class="kl-field kl-field--error">
+    <label class="kl-label" for="in-email">Email</label>
+    <div class="kl-control">
+      <span class="kl-control__prompt" aria-hidden="true">&gt;</span>
+      <input class="kl-input" id="in-email" type="email" value="name@" aria-invalid="true" aria-describedby="in-email-hint">
+    </div>
+    <span class="kl-hint" id="in-email-hint">ERR: enter a full address, like name@example.com.</span>
+  </div>
+</div>
+</body>
+</html>
