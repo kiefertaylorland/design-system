@@ -4,6 +4,8 @@ Terminal-forward, monochrome, one green: a black ground, hairline borders, squar
 
 The rules for building with it (principles, voice, colour, type, layout, states and components) are in [`src/README.md`](src/README.md).
 
+Used by blog.kieferland.dev, resume.kieferland.dev, the consulting site and New Insights.
+
 ## What's here
 
 | Path                        | What                                                                               |
