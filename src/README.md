@@ -25,6 +25,7 @@ Terminal-forward, monochrome, one green. The interface speaks in monospace and r
 - Links and prompts are `accent`. A primary button is an `accent` fill with `on-accent` text. Never put `foreground` text on an `accent` fill.
 - Selection and highlighted rows use `accent-muted` with `foreground` or `accent` text.
 - Per-project accent: Hacker News Japan uses the `hn` theme, a dark theme identical to `dark` except `accent` is Hacker News orange `#ff6600` (with its own `accent-muted`). Every other project stays green. In `hn`, `accent` and `danger` are close in lightness, so errors always carry the word `ERR`.
+- Materia theme: `data-theme="materia"` plus `dist/materia.css` restyles every component as a *Final Fantasy VII* menu window, after [materia-ui](https://materia-ui.com). Cyan (`#38c8e8`) is its accent; pixel type is for headings, labels and controls only, never body text.
 - `danger`, `warning` and `info` are for status text and outlines only, never large fills. In `light`, `accent` and `danger` are close in lightness: the word in the badge carries the meaning.
 
 ## Type
