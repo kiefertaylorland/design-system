@@ -1,6 +1,6 @@
 # Kiefer Land Design System
 
-Terminal-forward, monochrome, one green: a black ground, hairline borders, square corners, monospace as the voice, and a single green accent for whatever is live. Dark first, with a full light theme and an `hn` theme that swaps the accent for Hacker News orange.
+Terminal-forward, monochrome, one green: a black ground, hairline borders, square corners, monospace as the voice, and a single green accent for whatever is live. Dark first, with a full light theme, an `hn` theme that swaps the accent for Hacker News orange, and a `materia` theme in the style of [materia-ui](https://materia-ui.com) (1997 *Final Fantasy VII* menus).
 
 The rules for building with it (principles, voice, colour, type, layout, states and components) are in [`src/README.md`](src/README.md).
 
@@ -22,6 +22,7 @@ The rules for building with it (principles, voice, colour, type, layout, states 
 - `tailwind-theme.css`: a Tailwind CSS v4 `@theme` mapping the tokens to utilities such as `bg-surface` and `text-accent`.
 - `shadcn-vars.css`: shadcn/ui variables as HSL triplets, for projects that read them as `hsl(var(--background))`.
 - `tokens.json`: the tokens in the W3C design-tokens format, for other tools.
+- `materia.css` and `fonts/`: the Materia theme's chrome. See below.
 
 ## Use it in a project
 
@@ -41,6 +42,19 @@ The rules for building with it (principles, voice, colour, type, layout, states 
 With Tailwind CSS v4, import `tokens.css` and then `tailwind-theme.css` after `@import "tailwindcss"`. In a shadcn/ui project, use `shadcn-vars.css` instead; the notes at the top of that file say where it goes.
 
 The `resume` repo is set up this way: see its `src/styles/` and `src/layouts/Layout.astro`.
+
+## Materia theme
+
+The `materia` theme brings [materia-ui](https://github.com/bruceblay/materia-ui) (MIT, by Bruce Blay) to these sites. Its colours are a normal theme in `tokens.json`, and every text colour holds 4.5:1 on every window colour. `dist/materia.css` adds what tokens can't express: four-corner blue gradient windows in a silver bevel, cyan pixel labels, pixel headings and FF7's pointing-hand cursor on hovered rows, buttons and the current nav link.
+
+1. Copy `dist/materia.css` and `dist/fonts/` next to each other, and load `materia.css` after `components.css`.
+2. Set `<html data-theme="materia">`. The file is scoped to that attribute, so it is inert under the other themes.
+3. Put `.kl-window` on any box to make it a menu window. `.kl-panel`, `.kl-term`, `.kl-rows`, `.kl-nav`, `.kl-btn`, `.kl-badge` and `.kl-control` already are.
+4. In a shadcn/ui project, `shadcn-vars.css` has a `[data-theme="materia"]` block too.
+
+Fonts: Silkscreen and Press Start 2P (SIL OFL 1.1, `dist/fonts/OFL.txt`). materia-ui's own menu font, Reactor7, is CC BY-NC-SA (non-commercial only), so it is not used. Body text stays in Geist. Printing drops the game chrome for black on white. `src/themes/materia-preview.html` shows every component in the theme.
+
+Unofficial fan styling. *Final Fantasy VII* is a trademark of Square Enix Holdings Co., Ltd.
 
 ## Change the system
 

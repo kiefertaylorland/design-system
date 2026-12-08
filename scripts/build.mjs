@@ -203,6 +203,10 @@ ${shadcnLines("light", SHADCN).join("\n")}
 :root {
 ${shadcnLines("hn", SHADCN.filter(([name]) => ["primary", "primary-foreground", "ring"].includes(name))).join("\n")}
 }
+/* Materia theme: set <html data-theme="materia">, after the blocks above. Pair with materia.css. */
+[data-theme="materia"] {
+${shadcnLines("materia", SHADCN).join("\n")}
+}
 `,
 );
 
@@ -244,3 +248,12 @@ const dtcg = {
   radius: group(tokens.radius.tokens, "dimension"),
 };
 write("dist/tokens.json", `${JSON.stringify(dtcg, null, 2)}\n`);
+
+// materia.css: the Materia theme's chrome (gradients, bevels, pixel type, cursor), with its fonts in dist/fonts/.
+const hand = readFileSync(new URL("src/themes/hand.png", root)).toString("base64");
+write("dist/materia.css", read("src/themes/materia.css").replace("__HAND__", hand));
+mkdirSync(new URL("dist/fonts/", root), { recursive: true });
+for (const file of ["silkscreen-700.woff2", "press-start-2p-400.woff2", "OFL.txt"]) {
+  writeFileSync(new URL(`dist/fonts/${file}`, root), readFileSync(new URL(`src/themes/fonts/${file}`, root)));
+  console.log(`wrote dist/fonts/${file}`);
+}
