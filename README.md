@@ -47,7 +47,7 @@ The `resume` repo is set up this way: see its `src/styles/` and `src/layouts/Lay
 
 The `materia` theme brings [materia-ui](https://github.com/bruceblay/materia-ui) (MIT, by Bruce Blay) to these sites. Its colours are a normal theme in `tokens.json`, and every text colour holds 4.5:1 on every window colour. `dist/materia.css` adds what tokens can't express: four-corner blue gradient windows in a silver bevel, cyan pixel labels, pixel headings and FF7's pointing-hand cursor on hovered rows, buttons and the current nav link.
 
-1. Copy `dist/materia.css` and `dist/fonts/` next to each other, and load `materia.css` after `components.css`.
+1. Copy `dist/materia.css` and `dist/fonts/` (two fonts and the hand sprite, `materia-hand.png`) next to each other, and load `materia.css` after `components.css`.
 2. Set `<html data-theme="materia">`. The file is scoped to that attribute, so it is inert under the other themes.
 3. Put `.kl-window` on any box to make it a menu window. `.kl-panel`, `.kl-term`, `.kl-rows`, `.kl-nav`, `.kl-btn`, `.kl-badge` and `.kl-control` already are.
 4. In a shadcn/ui project, `shadcn-vars.css` has a `[data-theme="materia"]` block too.
