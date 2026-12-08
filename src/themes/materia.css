@@ -7,7 +7,9 @@
    Colours come from the materia theme in tokens.css. This file only adds what tokens can't express:
    gradients, bevels, pixel type and the cursor sprite.
 
-   Fonts: Silkscreen and Press Start 2P (SIL OFL 1.1, see fonts/OFL.txt), loaded from ./fonts/ next to this file.
+   Fonts: Silkscreen and Press Start 2P (SIL OFL 1.1, see fonts/OFL.txt), loaded from ./fonts/ next to this file,
+   with the hand cursor sprite (fonts/materia-hand.png, from materia-ui). It is a file, not a data: URI, so a
+   strict img-src 'self' CSP needs no exception.
    materia-ui's own menu font, Reactor7, is CC BY-NC-SA (non-commercial only), so it is deliberately not used.
    Long-form text stays in Geist for readability; pixel type is for headings, labels and controls.
 
@@ -87,7 +89,9 @@
     #363862 100%
   );
   --kl-materia-shadow-text: 1px 1px 0 #000000;
-  --kl-materia-hand: url("data:image/png;base64,__HAND__");
+  /* Relative to this file. A rule in another stylesheet that uses this variable resolves the url against its own
+     location, so restate it there with an absolute path (see README). */
+  --kl-materia-hand: url("./fonts/materia-hand.png");
 }
 
 /* ---- Reusable window: put .kl-window on any box to make it an FF7 menu window. ---- */
@@ -341,12 +345,15 @@
   border-bottom: 0;
   border-radius: 2px;
 }
-[data-theme="materia"] .kl-row + .kl-row {
-  background: var(--kl-materia-divider) 0 0 / 100% 1px no-repeat;
+/* Divider above every row that has a visible row before it, so filtered lists (rows with [hidden]) get no stray line. */
+[data-theme="materia"] .kl-row:not([hidden]) ~ .kl-row {
+  background-image: var(--kl-materia-divider);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
 }
 [data-theme="materia"] .kl-row:hover,
 [data-theme="materia"] .kl-row:focus-within {
-  background: rgb(255 255 255 / 0.07);
+  background-color: rgb(255 255 255 / 0.07);
 }
 [data-theme="materia"] .kl-row::before {
   left: -30px;
@@ -393,6 +400,10 @@
   [data-theme="materia"] .kl-row::before,
   [data-theme="materia"] .kl-nav__links a::before {
     display: none;
+  }
+  [data-theme="materia"] .kl-input,
+  [data-theme="materia"] .kl-row {
+    background: none;
   }
   [data-theme="materia"] .kl-window,
   [data-theme="materia"] .kl-panel,

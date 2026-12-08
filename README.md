@@ -47,10 +47,11 @@ The `resume` repo is set up this way: see its `src/styles/` and `src/layouts/Lay
 
 The `materia` theme brings [materia-ui](https://github.com/bruceblay/materia-ui) (MIT, by Bruce Blay) to these sites. Its colours are a normal theme in `tokens.json`, and every text colour holds 4.5:1 on every window colour. `dist/materia.css` adds what tokens can't express: four-corner blue gradient windows in a silver bevel, cyan pixel labels, pixel headings and FF7's pointing-hand cursor on hovered rows, buttons and the current nav link.
 
-1. Copy `dist/materia.css` and `dist/fonts/` next to each other, and load `materia.css` after `components.css`.
+1. Copy `dist/materia.css` and `dist/fonts/` (two fonts and the hand sprite, `materia-hand.png`) next to each other, and load `materia.css` after `components.css`.
 2. Set `<html data-theme="materia">`. The file is scoped to that attribute, so it is inert under the other themes.
 3. Put `.kl-window` on any box to make it a menu window. `.kl-panel`, `.kl-term`, `.kl-rows`, `.kl-nav`, `.kl-btn`, `.kl-badge` and `.kl-control` already are.
 4. In a shadcn/ui project, `shadcn-vars.css` has a `[data-theme="materia"]` block too.
+5. If your own CSS uses `var(--kl-materia-hand)` (for example to put the hand on site-specific elements), restate the variable in your stylesheet with an absolute path, such as `[data-theme="materia"] { --kl-materia-hand: url("/styles/fonts/materia-hand.png"); }`. Browsers resolve a relative `url()` inside a custom property against the stylesheet that *uses* it, so the relative path in `materia.css` only works for `materia.css`'s own rules.
 
 Fonts: Silkscreen and Press Start 2P (SIL OFL 1.1, `dist/fonts/OFL.txt`). materia-ui's own menu font, Reactor7, is CC BY-NC-SA (non-commercial only), so it is not used. Body text stays in Geist. Printing drops the game chrome for black on white. `src/themes/materia-preview.html` shows every component in the theme.
 
