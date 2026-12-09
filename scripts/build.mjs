@@ -249,6 +249,8 @@ const dtcg = {
 };
 write("dist/tokens.json", `${JSON.stringify(dtcg, null, 2)}\n`);
 
+write("dist/site-nav.css", read("src/components/site-nav.css"));
+
 // materia.css: the Materia theme's chrome (gradients, bevels, pixel type, cursor), with its fonts in dist/fonts/.
 write("dist/materia.css", read("src/themes/materia.css"));
 // materia-controls.js: the SFX, Music and window-colour controls. Plain ES module, copied verbatim.

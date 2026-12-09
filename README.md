@@ -77,3 +77,13 @@ Unofficial fan styling. *Final Fantasy VII* is a trademark of Square Enix Holdin
 3. Copy the changed `dist/` files into each project. The resume site keeps its copies in `src/styles/tokens.css` and `src/styles/components.css`.
 
 `src/` matches the system's [Claude artifact](https://claude.ai/artifact/LAX8VfpSuof3BjMTCgTDjH), except that `bundle.css` is reformatted. The component previews are styled inside that artifact, which loads the tokens and components for them; opened on their own, they show unstyled markup.
+
+## Navigation across Kiefer Land sites
+
+Copy `dist/site-nav.css` unchanged and load it after the site styles. Use a labelled
+`<nav class="kl-project-nav" aria-label="Kiefer Land sites">` with a list of links
+in this order: Hub, Consulting, Writing, Resume, News, Japan News, AI Security Workbench.
+Mark exactly one link with `aria-current="true"` to identify the current site, including
+on its inner pages. Keep local page navigation separate. The site switcher uses ordinary
+links, visible keyboard focus, 44px targets and wrapping at narrow widths; it is hidden in print.
+Its shared dark ground keeps contrast stable independently of the selected window colour.
