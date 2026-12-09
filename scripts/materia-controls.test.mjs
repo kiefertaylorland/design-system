@@ -93,6 +93,13 @@ test("the module ships no audio files, network calls or inline-style strings", (
   assert.doesNotMatch(source, /style=|innerHTML|eval\(/);
 });
 
+test("the run-once flag on <html> is not the mount attribute (regression: controls drawn twice)", () => {
+  const source = readFileSync(new URL("../src/themes/materia-controls.js", import.meta.url), "utf8");
+  assert.match(source, /querySelectorAll\("\[data-kl-controls\]"\)/);
+  assert.doesNotMatch(source, /documentElement\.dataset\.klControls\b/);
+  assert.doesNotMatch(source, /documentElement\.setAttribute\("data-kl-controls"/);
+});
+
 test("dist copy matches the source", () => {
   const src = readFileSync(new URL("../src/themes/materia-controls.js", import.meta.url), "utf8");
   const dist = readFileSync(new URL("../dist/materia-controls.js", import.meta.url), "utf8");
