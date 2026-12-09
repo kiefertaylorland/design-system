@@ -23,6 +23,7 @@ The rules for building with it (principles, voice, colour, type, layout, states 
 - `shadcn-vars.css`: shadcn/ui variables as HSL triplets, for projects that read them as `hsl(var(--background))`.
 - `tokens.json`: the tokens in the W3C design-tokens format, for other tools.
 - `materia.css` and `fonts/`: the Materia theme's chrome. See below.
+- `materia-controls.js`: the SFX, Music and window-colour controls for the Materia theme. See below.
 
 ## Use it in a project
 
@@ -54,6 +55,18 @@ The `materia` theme brings [materia-ui](https://github.com/bruceblay/materia-ui)
 5. If your own CSS uses `var(--kl-materia-hand)` (for example to put the hand on site-specific elements), restate the variable in your stylesheet with an absolute path, such as `[data-theme="materia"] { --kl-materia-hand: url("/styles/fonts/materia-hand.png"); }`. Browsers resolve a relative `url()` inside a custom property against the stylesheet that *uses* it, so the relative path in `materia.css` only works for `materia.css`'s own rules.
 
 Fonts: Silkscreen and Press Start 2P (SIL OFL 1.1, `dist/fonts/OFL.txt`). materia-ui's own menu font, Reactor7, is CC BY-NC-SA (non-commercial only), so it is not used. Body text stays in Geist. Printing drops the game chrome for black on white. `src/themes/materia-preview.html` shows every component in the theme.
+
+### Materia controls: SFX, Music and window colour
+
+`dist/materia-controls.js` adds the three header controls from the materia-ui playground: an SFX toggle, a Music toggle and a window-colour drop-down (Blue, Green, Crimson, Violet, Midnight, Gold).
+
+1. Copy `dist/materia-controls.js` next to `materia.css` and load it with `<script type="module" src="/path/materia-controls.js"></script>`. It needs `script-src 'self'` and nothing else: no inline script, no `style=`, no audio files, no network calls.
+2. Put an empty `<div data-kl-controls></div>` where the controls belong, usually inside the header nav. Without JavaScript nothing is drawn, so there are no dead controls.
+3. Colour sets `--kl-materia-win-tl/tr/bl/br` (and materia-ui-css's `--mako-win-*`) on `<html>`.
+4. Sounds and music are synthesised with Web Audio oscillators. materia-ui's recordings are not licensed for reuse, so none are copied. Both default to off and start only after a click or key press.
+5. The choice is saved as `kl-materia=<sfx>.<music>.<preset>` in a cookie for `.kieferland.dev` (so it follows the visitor across the subdomains) or in localStorage on any other host.
+
+`node --test scripts/materia-controls.test.mjs` tests the helpers and that `dist/` matches `src/`.
 
 Unofficial fan styling. *Final Fantasy VII* is a trademark of Square Enix Holdings Co., Ltd.
 

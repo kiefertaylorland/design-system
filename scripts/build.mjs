@@ -251,6 +251,8 @@ write("dist/tokens.json", `${JSON.stringify(dtcg, null, 2)}\n`);
 
 // materia.css: the Materia theme's chrome (gradients, bevels, pixel type, cursor), with its fonts in dist/fonts/.
 write("dist/materia.css", read("src/themes/materia.css"));
+// materia-controls.js: the SFX, Music and window-colour controls. Plain ES module, copied verbatim.
+write("dist/materia-controls.js", read("src/themes/materia-controls.js"));
 mkdirSync(new URL("dist/fonts/", root), { recursive: true });
 for (const file of ["silkscreen-700.woff2", "press-start-2p-400.woff2", "OFL.txt", "materia-hand.png"]) {
   writeFileSync(new URL(`dist/fonts/${file}`, root), readFileSync(new URL(`src/themes/fonts/${file}`, root)));
