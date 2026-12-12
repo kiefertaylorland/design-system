@@ -18,7 +18,7 @@ function subscribe(onChange: () => void) {
 
 function getTheme(): EvaTheme {
   const theme = document.documentElement.dataset.evaTheme;
-  return theme === "original" || theme === "mono" ? theme : "modern";
+  return theme === "modern" || theme === "mono" ? theme : "original";
 }
 
 function Catalog() {
@@ -40,7 +40,7 @@ function Catalog() {
           <div className="eva-preferences" role="group" aria-label="Appearance settings">
             <label>
               Theme
-              <select data-eva-theme-control="" defaultValue="modern">
+              <select data-eva-theme-control="" defaultValue="original">
                 <option value="original">Original</option>
                 <option value="modern">Modern</option>
                 <option value="mono">Mono</option>

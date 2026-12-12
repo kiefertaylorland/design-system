@@ -31,26 +31,26 @@ function mount(value = null, reducedMotion = false) {
   };
 }
 
-test("defaults to Modern with FX on and ignores corrupt or unknown preferences", () => {
+test("defaults to Original with FX on and ignores corrupt or unknown preferences", () => {
   for (const value of [null, "{broken", '{"theme":"unknown","fx":"on"}']) {
     const { root, theme, fx } = mount(value);
-    assert.equal(root.evaTheme, "modern");
+    assert.equal(root.evaTheme, "original");
     assert.equal(root.evaFx, "on");
-    assert.equal(theme.value, "modern");
+    assert.equal(theme.value, "original");
     assert.equal(fx.checked, true);
   }
 });
 
 test("fresh visits respect reduced motion while keeping the FX preference enabled", () => {
   const page = mount(null, true);
-  assert.equal(page.root.evaTheme, "modern");
+  assert.equal(page.root.evaTheme, "original");
   assert.equal(page.root.evaFx, "off");
   assert.equal(page.fx.checked, true);
 });
 
-test("saved Mono with FX off takes precedence over the new defaults", () => {
-  const page = mount('{"theme":"mono","fx":false}');
-  assert.equal(page.root.evaTheme, "mono");
+test("saved Modern with FX off takes precedence over the new defaults", () => {
+  const page = mount('{"theme":"modern","fx":false}');
+  assert.equal(page.root.evaTheme, "modern");
   assert.equal(page.root.evaFx, "off");
   assert.equal(page.fx.checked, false);
 });

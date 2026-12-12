@@ -92,6 +92,6 @@ The navigation inherits the footer surface and uses active-theme ink, line, and 
 
 Run `npm ci` followed by `npm run dev` to open the React catalog. It covers all 42 upstream components with sample data. `npm run build` produces the static catalog in `catalog/` and the shared site assets in `dist/`.
 
-For a static site, copy `dist/evangelion.css` and `dist/evangelion-controls.js` into the public assets and include the markup from `dist/evangelion-preferences.html`. Set `data-eva-theme="modern" data-eva-fx="off"` on the document for the initial appearance. The script enables FX by default after checking the motion preference. Load the stylesheet after site styles and the script as a same-origin module. The controls persist by origin. FX follow the operating system's reduced-motion preference.
+For a static site, copy `dist/evangelion.css` and `dist/evangelion-controls.js` into the public assets and include the markup from `dist/evangelion-preferences.html`. Set `data-eva-theme="original" data-eva-fx="off"` on the document for the initial appearance. The script enables FX by default after checking the motion preference. Load the stylesheet after site styles and the script as a same-origin module. The controls persist by origin. FX follow the operating system's reduced-motion preference.
 
 Use the supported palettes and the scoped `eva-instrument` panel for content that has a status, such as a stale feed. Keep state visible in text and use the accent border as a supplementary cue. See [upstream provenance and license](src/evangelion/UPSTREAM.md).
