@@ -78,6 +78,40 @@ Unofficial fan styling. *Final Fantasy VII* is a trademark of Square Enix Holdin
 
 `src/` matches the system's [Claude artifact](https://claude.ai/artifact/LAX8VfpSuof3BjMTCgTDjH), except that `bundle.css` is reformatted. The component previews are styled inside that artifact, which loads the tokens and components for them; opened on their own, they show unstyled markup.
 
+## Shared screen layout
+
+The build combines `src/components/site-nav.css` and `src/components/layout.css` in
+`dist/site-nav.css`. Copy this file without editing it. Load the Evangelion palette,
+set `data-eva-theme` on the document element and self-host Geist and Geist Mono.
+The layout accepts both the static and Fontsource Variable family names. Print
+styles remain local to each site.
+
+| Component | Above 768px | Through 768px |
+| --- | --- | --- |
+| `.kl-frame` | 1120px maximum, 32px gutters | 16px gutters |
+| `.kl-reading` | 720px maximum | 720px maximum |
+| `.kl-header` with `.kl-brand` | 80px minimum, wraps | Same |
+| `.kl-section` | 64px vertical padding | 40px vertical padding |
+| h1, h2, h3 | 48, 32, 24px | 32, 26, 20px |
+| `.kl-copy`, `.kl-meta` | 16px Geist, 14px Geist Mono | Same |
+| `.kl-feature`, `.kl-thumb` | 16:9 with uncropped art, thumbnails up to 320px | Same |
+| `.kl-footer` with `.kl-project-nav` | 44px link targets | Paired or stacked links |
+
+Sizes assume a 16px root. Use a single frame around the page or one per full-width
+region. Keep site navigation and settings in the header and place the site switcher
+in the footer. Existing template selectors are mapped alongside the reusable classes.
+
+### Browser regression checks
+
+After `npm ci` and `npx playwright install chromium`, run `npm run verify`.
+The check renders the built catalog at 1440, 768, 390 and 320px, saves screenshots
+in `visual-results/` and compares computed geometry, typography, image ratios,
+keyboard focus and contrast to the shared values. Supply additional local builds
+as `name=directory=/optional/path/`, for example
+`npm run verify -- hub=../kieferland.dev/dist/site blog=../blog/site/dist`.
+Use the `.next` directory for the Next.js prerendered shell. These checks use
+local assets only. Exercise live data flows separately.
+
 ## Navigation across Kiefer Land sites
 
 Copy `dist/site-nav.css` unchanged and load it after the site styles. Place a labelled

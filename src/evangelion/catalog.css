@@ -1,14 +1,23 @@
+@font-face {
+  font-family: "Geist Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/geist.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/geist-mono.woff2") format("woff2");
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--eva-bg); color: var(--eva-ink); }
 .eva-catalog {
-  --eva-geist: system-ui;
-  --eva-geist-mono: ui-monospace;
-  font-family: var(--eva-font);
-  padding: clamp(1rem, 4vw, 3rem);
+  --eva-geist: var(--site-sans);
+  --eva-geist-mono: var(--site-mono);
+  font-family: var(--site-sans);
 }
-.eva-catalog__header, .eva-catalog__workspace { max-width: 75rem; width: 100%; margin-inline: auto; }
-.eva-catalog__header { border-block-end: 1px solid var(--eva-line); padding-block-end: 1rem; }
-.eva-catalog__header h1 { font-size: clamp(2rem, 8vw, 5rem); line-height: 1; margin: 0 0 1rem; }
+.eva-catalog > h1 { margin: var(--site-section) 0 1.5rem; }
 .eva-catalog__workspace { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
 .eva-catalog__index { display: grid; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
 .eva-catalog__index button {
