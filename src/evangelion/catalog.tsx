@@ -5,6 +5,8 @@ import { EvaThemeProvider, type EvaTheme } from "./upstream/theme";
 import "./upstream/styles";
 import "../themes/evangelion.css";
 import "./catalog.css";
+import "../components/site-nav.css";
+import "../components/layout.css";
 import "../themes/evangelion-controls.js";
 
 function subscribe(onChange: () => void) {
@@ -33,10 +35,9 @@ function Catalog() {
 
   return (
     <EvaThemeProvider value={theme}>
-      <main className="eu-shell eva-catalog" data-theme={theme} data-fui={theme === "original" ? undefined : ""} data-halation={effects ? "on" : "off"}>
-        <header className="eva-catalog__header">
-          <p>Kiefer Land Design System</p>
-          <h1>Evangelion UI</h1>
+      <main className="eu-shell eva-catalog kl-frame" data-theme={theme} data-fui={theme === "original" ? undefined : ""} data-halation={effects ? "on" : "off"}>
+        <header className="kl-header">
+          <span className="kl-brand">Kiefer Land Design System</span>
           <div className="eva-preferences" role="group" aria-label="Appearance settings">
             <label>
               Theme
@@ -49,6 +50,7 @@ function Catalog() {
             <label><input type="checkbox" data-eva-fx-control="" defaultChecked /> FX</label>
           </div>
         </header>
+        <h1>Evangelion UI</h1>
         <div className="eva-catalog__workspace">
           <nav aria-label="Component catalog">
             <ul className="eva-catalog__index">
@@ -68,6 +70,17 @@ function Catalog() {
             <p><a href={`https://www.ff.bio/ui/evangelion/components/${selected}`}>Component documentation</a></p>
           </section>
         </div>
+        <footer className="kl-footer">
+          <nav className="kl-project-nav" aria-label="Kiefer Land sites"><ul>
+            <li><a href="https://kieferland.dev/">Hub</a></li>
+            <li><a href="https://consulting.kieferland.dev/">Consulting</a></li>
+            <li><a href="https://blog.kieferland.dev/">Writing</a></li>
+            <li><a href="https://resume.kieferland.dev/">Resume</a></li>
+            <li><a href="https://news.kieferland.dev/">News</a></li>
+            <li><a href="https://japannews.kieferland.dev/">Japan News</a></li>
+            <li><a href="https://learn.kieferland.dev/">AI Security Workbench</a></li>
+          </ul></nav>
+        </footer>
       </main>
     </EvaThemeProvider>
   );
