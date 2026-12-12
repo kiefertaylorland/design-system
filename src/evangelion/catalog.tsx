@@ -1,0 +1,76 @@
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createRoot } from "react-dom/client";
+import { CatalogFX, examples } from "./examples";
+import { EvaThemeProvider, type EvaTheme } from "./upstream/theme";
+import "./upstream/styles";
+import "../themes/evangelion.css";
+import "./catalog.css";
+import "../themes/evangelion-controls.js";
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-eva-theme", "data-eva-fx"],
+  });
+  return () => observer.disconnect();
+}
+
+function getTheme(): EvaTheme {
+  const theme = document.documentElement.dataset.evaTheme;
+  return theme === "original" || theme === "modern" ? theme : "mono";
+}
+
+function Catalog() {
+  const theme = useSyncExternalStore(subscribe, getTheme);
+  const effects = useSyncExternalStore(subscribe, () => document.documentElement.dataset.evaFx === "on");
+  const [selected, setSelected] = useState<(typeof examples)[number][0]>("stat-tile");
+  const Demo = examples.find(([name]) => name === selected)![1];
+
+  useEffect(() => {
+    document.dispatchEvent(new Event("evangelion:controls-ready"));
+  }, []);
+
+  return (
+    <EvaThemeProvider value={theme}>
+      <main className="eu-shell eva-catalog" data-theme={theme} data-fui={theme === "original" ? undefined : ""} data-halation={effects ? "on" : "off"}>
+        <header className="eva-catalog__header">
+          <p>Kiefer Land Design System</p>
+          <h1>Evangelion UI</h1>
+          <div className="eva-preferences" role="group" aria-label="Appearance settings">
+            <label>
+              Theme
+              <select data-eva-theme-control="" defaultValue="mono">
+                <option value="original">Original</option>
+                <option value="modern">Modern</option>
+                <option value="mono">Mono</option>
+              </select>
+            </label>
+            <label><input type="checkbox" data-eva-fx-control="" /> FX</label>
+          </div>
+        </header>
+        <div className="eva-catalog__workspace">
+          <nav aria-label="Component catalog">
+            <ul className="eva-catalog__index">
+              {examples.map(([name]) => (
+                <li key={name}>
+                  <button type="button" aria-pressed={name === selected} onClick={() => setSelected(name)}>
+                    {name.replaceAll("-", " ")}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <section className="eva-instrument eva-catalog__demo" aria-labelledby="demo-title">
+            <h2 id="demo-title">{selected.replaceAll("-", " ")}</h2>
+            <p>Sample data</p>
+            <CatalogFX.Provider value={effects}><Demo key={selected} /></CatalogFX.Provider>
+            <p><a href={`https://www.ff.bio/ui/evangelion/components/${selected}`}>Component documentation</a></p>
+          </section>
+        </div>
+      </main>
+    </EvaThemeProvider>
+  );
+}
+
+createRoot(document.getElementById("catalog")!).render(<Catalog />);

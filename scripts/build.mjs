@@ -260,3 +260,8 @@ for (const file of ["silkscreen-700.woff2", "press-start-2p-400.woff2", "OFL.txt
   writeFileSync(new URL(`dist/fonts/${file}`, root), readFileSync(new URL(`src/themes/fonts/${file}`, root)));
   console.log(`wrote dist/fonts/${file}`);
 }
+
+// Evangelion theme assets are shared by static sites and React apps.
+for (const file of ["evangelion.css", "evangelion-controls.js", "evangelion-preferences.html"]) {
+  write(`dist/${file}`, read(`src/themes/${file}`));
+}
