@@ -6,11 +6,11 @@ import { runInNewContext } from "node:vm";
 const source = readFileSync(new URL("../src/themes/evangelion-controls.js", import.meta.url), "utf8");
 const key = "kl-evangelion";
 
-function mount(value = null) {
+function mount(value = null, reducedMotion = false) {
   const document = new EventTarget();
   const window = new EventTarget();
   const reduced = new EventTarget();
-  reduced.matches = false;
+  reduced.matches = reducedMotion;
   window.matchMedia = () => reduced;
   const theme = { matches: (selector) => selector.startsWith("select") };
   const fx = { matches: (selector) => selector.startsWith("input") };
@@ -31,14 +31,28 @@ function mount(value = null) {
   };
 }
 
-test("defaults to Mono with FX off and ignores corrupt or unknown preferences", () => {
+test("defaults to Modern with FX on and ignores corrupt or unknown preferences", () => {
   for (const value of [null, "{broken", '{"theme":"unknown","fx":"on"}']) {
     const { root, theme, fx } = mount(value);
-    assert.equal(root.evaTheme, "mono");
-    assert.equal(root.evaFx, "off");
-    assert.equal(theme.value, "mono");
-    assert.equal(fx.checked, false);
+    assert.equal(root.evaTheme, "modern");
+    assert.equal(root.evaFx, "on");
+    assert.equal(theme.value, "modern");
+    assert.equal(fx.checked, true);
   }
+});
+
+test("fresh visits respect reduced motion while keeping the FX preference enabled", () => {
+  const page = mount(null, true);
+  assert.equal(page.root.evaTheme, "modern");
+  assert.equal(page.root.evaFx, "off");
+  assert.equal(page.fx.checked, true);
+});
+
+test("saved Mono with FX off takes precedence over the new defaults", () => {
+  const page = mount('{"theme":"mono","fx":false}');
+  assert.equal(page.root.evaTheme, "mono");
+  assert.equal(page.root.evaFx, "off");
+  assert.equal(page.fx.checked, false);
 });
 
 test("all themes survive a reload and reduced motion suppresses the saved FX preference", () => {
