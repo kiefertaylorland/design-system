@@ -87,3 +87,11 @@ Mark exactly one link with `aria-current="true"` to identify the current site, i
 on its inner pages. Keep local page navigation separate. The site switcher uses ordinary
 links, visible keyboard focus, 44px targets and wrapping at narrow widths; it is hidden in print.
 Its shared dark ground keeps contrast stable independently of the selected window colour.
+
+## Evangelion UI
+
+Run `npm ci` followed by `npm run dev` to open the React catalog. It covers all 42 upstream components with sample data. `npm run build` produces the static catalog in `catalog/` and the shared site assets in `dist/`.
+
+For a static site, copy `dist/evangelion.css` and `dist/evangelion-controls.js` into the public assets and include the markup from `dist/evangelion-preferences.html`. Set `data-eva-theme="mono" data-eva-fx="off"` on the document for the default appearance. Load the stylesheet after site styles and the script as a same-origin module. The controls persist by origin. FX follow the operating system's reduced-motion preference.
+
+Use the supported palettes and the scoped `eva-instrument` panel for content that has a status, such as a stale feed. Keep state visible in text and use the accent border as a supplementary cue. See [upstream provenance and license](src/evangelion/UPSTREAM.md).
