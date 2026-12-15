@@ -249,6 +249,9 @@ const dtcg = {
 };
 write("dist/tokens.json", `${JSON.stringify(dtcg, null, 2)}\n`);
 
+for (const file of ["barlow.woff2", "barlow-OFL.txt"]) {
+  write("dist/" + file, readFileSync(new URL("src/components/" + file, root)));
+}
 write("dist/site-nav.css", read("src/components/site-nav.css") + "\n" + read("src/components/layout.css"));
 
 // materia.css: the Materia theme's chrome (gradients, bevels, pixel type, cursor), with its fonts in dist/fonts/.

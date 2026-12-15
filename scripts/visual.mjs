@@ -25,7 +25,7 @@ try {
       if (!target.startsWith(root + sep)) return route.fulfill({ status: 404 });
       await route.fulfill({ path: target });
     });
-    for (const width of [1440, 768, 390, 320]) {
+    for (const width of [1440, 1024, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("https://layout.test" + path);
       await page.locator(".kl-project-nav:visible").waitFor({ timeout: 5000 });
@@ -41,7 +41,7 @@ try {
           background: getComputedStyle(document.body).backgroundColor,
           ink: getComputedStyle(document.body).color,
           // Include inherited surfaces rather than measuring against transparent pixels.
-          contrast: visible(".kl-project-nav a, .eva-preferences select").map(el => {
+          contrast: visible(".kl-project-nav a, .eva-preferences label").map(el => {
             const luminance = rgb => rgb.match(/[0-9]+/g).slice(0, 3).reduce((sum, channel, i) => {
               const x = Number(channel) / 255;
               const linear = x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4;
@@ -66,7 +66,7 @@ try {
       });
       console.log(name, width, JSON.stringify(metrics));
       const small = width <= 768;
-      const sizes = small ? [32, 26, 20] : [48, 32, 24];
+      const sizes = small ? [40, 26, 20] : [64, 32, 24];
       const check = (ok, reason) => { if (!ok) failures.push([name, width, reason]); };
       check(metrics.overflow <= 1, "horizontal overflow");
       check(metrics.body === 16, "body size");
@@ -85,11 +85,16 @@ try {
       await page.keyboard.press("Tab");
       check(await page.locator(".kl-project-nav:visible a").nth(1).evaluate(a =>
         a.matches(":focus-visible") && getComputedStyle(a).outlineStyle !== "none"), "keyboard focus");
+      check(metrics.fonts.some(f => f.includes("Barlow")), "condensed display font");
+      check(await page.locator("[data-eva-theme-control]").count() === 0, "theme selector");
       if (name === "catalog") {
-        for (const theme of ["modern", "mono", "original"]) {
-          await page.selectOption("[data-eva-theme-control]", theme);
-          await page.waitForFunction(t => document.documentElement.dataset.evaTheme === t, theme);
-          check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), theme);
+        for (const theme of ["modern", "mono", "original", "materia"]) {
+          await page.evaluate(theme => window.dispatchEvent(new StorageEvent("storage", {
+            key: "kl-evangelion", newValue: JSON.stringify({theme, fx: false}),
+          })), theme);
+          check(await page.evaluate(() => document.documentElement.dataset.evaTheme === "original"
+            && document.documentElement.dataset.evaFx === "off"
+            && document.documentElement.scrollWidth <= innerWidth), theme);
         }
       }
     }
