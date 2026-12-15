@@ -36,7 +36,7 @@ test("defaults to Original with FX on and ignores corrupt or unknown preferences
     const { root, theme, fx } = mount(value);
     assert.equal(root.evaTheme, "original");
     assert.equal(root.evaFx, "on");
-    assert.equal(theme.value, "original");
+    assert.equal(theme.value, undefined);
     assert.equal(fx.checked, true);
   }
 });
@@ -48,22 +48,22 @@ test("fresh visits respect reduced motion while keeping the FX preference enable
   assert.equal(page.fx.checked, true);
 });
 
-test("saved Modern with FX off takes precedence over the new defaults", () => {
+test("legacy Modern cannot override Original and FX off survives", () => {
   const page = mount('{"theme":"modern","fx":false}');
-  assert.equal(page.root.evaTheme, "modern");
+  assert.equal(page.root.evaTheme, "original");
   assert.equal(page.root.evaFx, "off");
   assert.equal(page.fx.checked, false);
 });
 
-test("all themes survive a reload and reduced motion suppresses the saved FX preference", () => {
+test("legacy themes are ignored on reload and reduced motion suppresses the saved FX preference", () => {
   const page = mount();
   page.fx.checked = true;
   page.change(page.fx);
-  for (const theme of ["original", "modern", "mono"]) {
+  for (const theme of ["original", "modern", "mono", "materia"]) {
     page.theme.value = theme;
     page.change(page.theme);
-    const reloaded = mount(JSON.stringify(page.preference()));
-    assert.equal(reloaded.root.evaTheme, theme);
+    const reloaded = mount(JSON.stringify({ ...page.preference(), theme }));
+    assert.equal(reloaded.root.evaTheme, "original");
     assert.equal(reloaded.root.evaFx, "on");
     assert.equal(reloaded.fx.checked, true);
   }

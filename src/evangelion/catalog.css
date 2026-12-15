@@ -45,3 +45,27 @@ body { margin: 0; background: var(--eva-bg); color: var(--eva-ink); }
   .eva-catalog__index { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
   .eva-catalog__index button { height: 100%; }
 }
+.eva-catalog .kl-panel-face { padding-block: 1.5rem; }
+.eva-catalog .kl-panel-face h1 { margin: 0; }
+.eva-palette { list-style: none; padding: 0; display: flex; gap: .75rem; flex-wrap: wrap; margin: 0; }
+.eva-palette li { border-top: .5rem solid; flex: 1 0 4rem; padding-top: .5rem; font: .875rem var(--site-mono); }
+.eva-catalog__index { counter-reset: instrument; }
+.eva-catalog__index button::before {
+  counter-increment: instrument;
+  content: counter(instrument, decimal-leading-zero) " / " / "";
+  opacity: .85;
+}
+@media (min-width: 49rem) {
+  .eva-catalog__workspace nav { max-height: 75vh; overflow: auto; scrollbar-color: var(--eva-accent) var(--eva-surface); }
+}
+@media (max-width: 50rem) {
+  .eva-catalog__workspace nav {
+    max-height: 11.875rem;
+    overflow: auto;
+    scrollbar-color: var(--eva-accent) var(--eva-surface);
+    padding: .375rem;
+    border-block: 1px solid var(--eva-rule);
+  }
+  .eva-palette { gap: .5rem; }
+  .eva-palette li { flex-basis: 3rem; font-size: .8125rem; }
+}

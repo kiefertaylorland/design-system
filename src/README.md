@@ -1,3 +1,17 @@
+# Original interface guidelines
+
+The [distribution guide](../README.md) covers installation and component selection. Use the catalog to check interactive states. Keep the Original palette active across the entire public site.
+
+- Start with the primary task. Put local navigation and FX in the header and cross-site links in the footer.
+- Set display headings and action labels in Barlow Condensed Bold, body copy in Geist and numeric data in Geist Mono. Keep reading columns within 45rem.
+- Use amber for actions, mint for successful states and red for problems. Pair status colors with text. Maintain visible focus, keyboard access and readable contrast on every surface.
+- Use thin rules and numbered rows for scanning, framed sections for long material and subtle grid texture for introductory panels. Keep effects optional.
+- Edit the Original palette and controls in `themes/evangelion.*` and `themes/evangelion-controls.js`. Edit screen typography and shared patterns in `components/layout.css`. Regenerate the distribution and verify each consumer.
+
+## Historical token reference
+
+The following notes apply only to the legacy exports and their original previews.
+
 Terminal-forward, monochrome, one green. The interface speaks in monospace and reads like a well-kept shell session: black ground, hairline borders, square corners, and a single phosphor-green accent that always means "live" — the prompt, the cursor, the link, the thing you can act on.
 
 ## Principles

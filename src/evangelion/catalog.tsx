@@ -18,13 +18,8 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-function getTheme(): EvaTheme {
-  const theme = document.documentElement.dataset.evaTheme;
-  return theme === "modern" || theme === "mono" ? theme : "original";
-}
-
 function Catalog() {
-  const theme = useSyncExternalStore(subscribe, getTheme);
+  const theme: EvaTheme = "original";
   const effects = useSyncExternalStore(subscribe, () => document.documentElement.dataset.evaFx === "on");
   const [selected, setSelected] = useState<(typeof examples)[number][0]>("stat-tile");
   const Demo = examples.find(([name]) => name === selected)![1];
@@ -35,22 +30,21 @@ function Catalog() {
 
   return (
     <EvaThemeProvider value={theme}>
-      <main className="eu-shell eva-catalog kl-frame" data-theme={theme} data-fui={theme === "original" ? undefined : ""} data-halation={effects ? "on" : "off"}>
+      <main className="eu-shell eva-catalog kl-frame" data-theme={theme} data-halation={effects ? "on" : "off"}>
         <header className="kl-header">
           <span className="kl-brand">Kiefer Land Design System</span>
           <div className="eva-preferences" role="group" aria-label="Appearance settings">
-            <label>
-              Theme
-              <select data-eva-theme-control="" defaultValue="original">
-                <option value="original">Original</option>
-                <option value="modern">Modern</option>
-                <option value="mono">Mono</option>
-              </select>
-            </label>
             <label><input type="checkbox" data-eva-fx-control="" defaultChecked /> FX</label>
           </div>
         </header>
-        <h1>Evangelion UI</h1>
+        <div className="kl-panel-face">
+          <h1>Evangelion UI</h1>
+          <p className="kl-readout">Original · {examples.length} components</p>
+          <ul className="eva-palette" aria-label="Original color tokens">
+            {["ink", "accent", "ok", "alert", "muted"].map(token =>
+              <li key={token} style={{ borderColor: `var(--eva-${token})` }}>{token}</li>)}
+          </ul>
+        </div>
         <div className="eva-catalog__workspace">
           <nav aria-label="Component catalog">
             <ul className="eva-catalog__index">
