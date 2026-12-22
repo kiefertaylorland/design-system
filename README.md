@@ -1,12 +1,12 @@
 # Kiefer Land Design System
 
-Original is the only public appearance. Use the catalog to check each component against the actual UI. FX defaults on unless reduced motion is active. The per-origin `kl-evangelion` record retains the FX boolean and ignores old theme choices.
+Original is the only public appearance. Use the catalog to check each component against the actual UI. FX is disabled permanently; legacy appearance preferences cannot enable it.
 
 ## Install
 
 Run `npm ci` and `npm run verify`. Develop with `npm run dev`. Edit source files and rebuild the distribution with `npm run build`. Keep the vendored MIT source and license intact.
 
-Ship `dist/evangelion.css`, `dist/site-nav.css`, `dist/evangelion-controls.js` and the preferences markup together. Keep `barlow.woff2` and `barlow-OFL.txt` beside the layout stylesheet. Barlow Condensed Bold is the Original display face, Geist is for reading, Geist Mono is for metadata and Noto Sans JP covers Japanese. Use self-hosted files. Older token and Materia exports are retained for compatibility with historical consumers.
+Ship `dist/evangelion.css`, `dist/site-nav.css`, `dist/evangelion-controls.js` together. No appearance controls are needed. Keep `barlow.woff2` and `barlow-OFL.txt` beside the layout stylesheet. Barlow Condensed Bold is the Original display face, Geist is for reading, Geist Mono is for metadata and Noto Sans JP covers Japanese. Use self-hosted files. Older token and Materia exports are retained for compatibility with historical consumers.
 
 ## Component selection
 
@@ -40,7 +40,7 @@ styles remain local to each site.
 | `.kl-footer` with `.kl-project-nav` | 44px link targets | Paired or stacked links |
 
 Sizes assume a 16px root. Use a single frame around the page or one per full-width
-region. Keep site navigation and settings in the header and place the site switcher
+region. Keep site navigation in the header and place the site switcher
 in the footer. Existing template selectors are mapped alongside the reusable classes.
 
 ### Browser regression checks
@@ -68,6 +68,6 @@ The navigation inherits the footer surface and uses active-theme ink, line, and 
 
 Run `npm ci` followed by `npm run dev` to open the React catalog. It covers all 42 upstream components with sample data. `npm run build` produces the static catalog in `catalog/` and the shared site assets in `dist/`.
 
-For a static site, copy `dist/evangelion.css` and `dist/evangelion-controls.js` into the public assets and include the markup from `dist/evangelion-preferences.html`. Set `data-eva-theme="original" data-eva-fx="off"` on the document for the initial appearance. The script enables FX by default after checking the motion preference. Load the stylesheet after site styles and the script as a same-origin module. The controls persist by origin. FX follow the operating system's reduced-motion preference.
+For a static site, copy `dist/evangelion.css` and `dist/evangelion-controls.js` into the public assets. Set `data-eva-theme="original" data-eva-fx="off"` on the document for the initial appearance. The script enforces Original and keeps FX off. Load the stylesheet after site styles and the script as a same-origin module. The legacy preferences markup is an inert compatibility placeholder.
 
 Use the supported palettes and the scoped `eva-instrument` panel for content that has a status, such as a stale feed. Keep state visible in text and use the accent border as a supplementary cue. See [upstream provenance and license](src/evangelion/UPSTREAM.md).
