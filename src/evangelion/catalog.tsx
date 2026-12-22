@@ -33,9 +33,6 @@ function Catalog() {
       <main className="eu-shell eva-catalog kl-frame" data-theme={theme} data-halation={effects ? "on" : "off"}>
         <header className="kl-header">
           <span className="kl-brand">Kiefer Land Design System</span>
-          <div className="eva-preferences" role="group" aria-label="Appearance settings">
-            <label><input type="checkbox" data-eva-fx-control="" defaultChecked /> FX</label>
-          </div>
         </header>
         <div className="kl-panel-face">
           <h1>Evangelion UI</h1>
