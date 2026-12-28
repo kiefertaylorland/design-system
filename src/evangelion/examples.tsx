@@ -55,9 +55,9 @@ function AccordionDemo() {
   return (<Accordion defaultValue={["item-1"]} className="eu-accordion">
     <AccordionItem value="item-1" className="eu-acc-item">
       <AccordionHeader className="eu-acc-header">
-        <AccordionTrigger className="eu-acc-trigger">Title</AccordionTrigger>
+        <AccordionTrigger className="eu-acc-trigger">What is a feed?</AccordionTrigger>
       </AccordionHeader>
-      <AccordionPanel className="eu-acc-panel">Content</AccordionPanel>
+      <AccordionPanel className="eu-acc-panel">A list of stories from one source.</AccordionPanel>
     </AccordionItem>
   </Accordion>);
 }
@@ -69,9 +69,9 @@ function AlertDialogDemo() {
     </AlertDialogTrigger>
     <AlertDialogBackdrop className="eu-dialog-backdrop" />
     <AlertDialogContent className="eu-dialog" data-variant="emergency">
-      <AlertDialogTitle>Confirm action?</AlertDialogTitle>
-      <AlertDialogDescription>This is a sample alert.</AlertDialogDescription>
-      <AlertDialogClose className="eu-btn">ABORT</AlertDialogClose>
+      <AlertDialogTitle>Pause this feed?</AlertDialogTitle>
+      <AlertDialogDescription>New stories stop until you resume it.</AlertDialogDescription>
+      <AlertDialogClose className="eu-btn">Keep feed running</AlertDialogClose>
     </AlertDialogContent>
   </AlertDialog>);
 }
@@ -86,10 +86,9 @@ function AlertDemo() {
     <div className="eu-alert-rail" aria-hidden />
     <div className="eu-alert-body">
       <div className="eu-alert-head">
-        <span className="eu-alert-jp">警戒態勢</span>
-        <span className="eu-alert-title">PATTERN BLUE DETECTED</span>
+        <span className="eu-alert-title">Feed is out of date</span>
       </div>
-      <p className="eu-alert-desc">Airborne target approaching Sector 07.</p>
+      <p className="eu-alert-desc">The last update was 6 hours ago.</p>
     </div>
   </div>);
 }
@@ -99,7 +98,7 @@ function AreaChartDemo() {
 }
 
 function BadgeDemo() {
-  return (<span className="eu-badge" data-variant="blue">PATTERN: BLUE</span>);
+  return (<span className="eu-badge" data-variant="blue">New</span>);
 }
 
 function BarChartDemo() {
@@ -108,15 +107,15 @@ function BarChartDemo() {
 
 function ButtonDemo() {
   return (<Button className="eu-btn" data-variant="primary">
-    EXECUTE DIRECTIVE
+    Save changes
   </Button>);
 }
 
 function CardDemo() {
   return (<article className="eu-monolith-card">
-    <div className="eu-mono-top">COUNCIL // 01</div>
-    <div className="eu-mono-num">01</div>
-    <div className="eu-mono-label">SOUND ONLY</div>
+    <div className="eu-mono-top">Station</div>
+    <div className="eu-mono-num">4</div>
+    <div className="eu-mono-label">Audio only</div>
   </article>);
 }
 
@@ -134,7 +133,7 @@ function CheckboxDemo() {
 
 function CollapsibleDemo() {
   return (<Collapsible defaultOpen className="eu-collapsible">
-    <CollapsibleTrigger className="eu-btn">TOGGLE</CollapsibleTrigger>
+    <CollapsibleTrigger className="eu-btn">Show details</CollapsibleTrigger>
     <CollapsiblePanel className="eu-coll-panel">Details</CollapsiblePanel>
   </Collapsible>);
 }
@@ -157,11 +156,11 @@ function CountdownDemo() {
 
 function DialogDemo() {
   return (<Dialog>
-    <DialogTrigger className="eu-btn" data-variant="primary">OPEN</DialogTrigger>
+    <DialogTrigger className="eu-btn" data-variant="primary">Edit settings</DialogTrigger>
     <DialogBackdrop className="eu-dialog-backdrop" />
     <DialogContent className="eu-dialog">
-      <DialogTitle className="eu-dialog-title">Configuration</DialogTitle>
-      <DialogClose className="eu-btn">CLOSE</DialogClose>
+      <DialogTitle className="eu-dialog-title">Feed settings</DialogTitle>
+      <DialogClose className="eu-btn">Close settings</DialogClose>
     </DialogContent>
   </Dialog>);
 }
@@ -186,7 +185,7 @@ function InputDemo() {
   const [val, setVal] = useState("Station A");
   return (<InputGroup className="eu-input-group">
     <Input aria-label="Station name" value={val} onValueChange={setVal} className="eu-input" />
-    <InputClear className="eu-input-clear">CLR</InputClear>
+    <InputClear className="eu-input-clear">Clear</InputClear>
   </InputGroup>);
 }
 
@@ -205,7 +204,7 @@ function LineChartDemo() {
 }
 
 function MeterDemo() {
-  return (<EvaMeter value={64} low={60} high={85} optimum={20} label="CPU LOAD" showValue />);
+  return (<EvaMeter value={64} low={60} high={85} optimum={20} label="CPU load" showValue />);
 }
 
 function OffsetStripsDemo() {
@@ -220,15 +219,15 @@ function PhasePlotDemo() {
 
 function PopoverDemo() {
   return (<Popover>
-    <PopoverTrigger className="eu-btn">INSPECT</PopoverTrigger>
+    <PopoverTrigger className="eu-btn">Inspect station</PopoverTrigger>
     <PopoverContent className="eu-popover" sideOffset={8}>
-      <PopoverTitle className="eu-pop-title">K4-05</PopoverTitle>
+      <PopoverTitle className="eu-pop-title">Station A is online</PopoverTitle>
     </PopoverContent>
   </Popover>);
 }
 
 function ProgressDemo() {
-  return (<EvaProgress value={62} label="UPLOAD" showValue />);
+  return (<EvaProgress value={62} label="Upload" showValue />);
 }
 
 function RadioDemo() {
@@ -238,7 +237,7 @@ function RadioDemo() {
       <Radio value="internal" className="eu-radio-btn">
         <RadioIndicator className="eu-radio-dot" />
       </Radio>
-      <span className="eu-check-label">Internal Battery</span>
+      <span className="eu-check-label">Internal battery</span>
     </label>
   </RadioGroup>);
 }
@@ -251,8 +250,8 @@ function ScopeDemo() {
 function SegmentedControlDemo() {
   const [state, setState] = useState("standby");
   return (<SegmentedControl value={state} onValueChange={setState} className="eu-seg">
-    <SegmentedControlItem value="standby" className="eu-seg-item">STANDBY</SegmentedControlItem>
-    <SegmentedControlItem value="critical" className="eu-seg-item" data-tone="alert">CRITICAL</SegmentedControlItem>
+    <SegmentedControlItem value="standby" className="eu-seg-item">Standby</SegmentedControlItem>
+    <SegmentedControlItem value="critical" className="eu-seg-item" data-tone="alert">Critical</SegmentedControlItem>
   </SegmentedControl>);
 }
 
@@ -286,11 +285,11 @@ function SliderDemo() {
 }
 
 function StatTileDemo() {
-  return (<EvaStatTile label="P99 LATENCY" value="482" unit="ms" caption="BUDGET 400 ms" tone="warn" />);
+  return (<EvaStatTile label="p99 latency" value="482" unit="ms" caption="Budget 400 ms" tone="warn" />);
 }
 
 function StatusPlateDemo() {
-  return (<EvaStatusPlate tone="warn" label="LAGGING" />);
+  return (<EvaStatusPlate tone="warn" label="Lagging" />);
 }
 
 function SwitchDemo() {
@@ -308,13 +307,13 @@ function TableDemo() {
   return (<div className="eu-table-wrap">
     <table className="eu-table">
       <thead>
-        <tr><th>CODE</th><th>SECTOR</th><th>STATUS</th></tr>
+        <tr><th>ID</th><th>Station</th><th>Status</th></tr>
       </thead>
       <tbody>
         <tr>
           <td className="eu-td-mono">K4-05</td>
-          <td>STERNAL BIO-CORE</td>
-          <td><span className="eu-badge" data-variant="emergency">CRITICAL</span></td>
+          <td>Station A</td>
+          <td><span className="eu-badge" data-variant="emergency">Offline</span></td>
         </tr>
       </tbody>
     </table>
@@ -324,32 +323,31 @@ function TableDemo() {
 function TabsDemo() {
   return (<Tabs defaultValue="tab-1" className="eu-tabs">
     <TabsList className="eu-tablist">
-      <TabsTab value="tab-1" className="eu-tab">01 FEED</TabsTab>
+      <TabsTab value="tab-1" className="eu-tab">Feed</TabsTab>
     </TabsList>
-    <TabsPanel value="tab-1" className="eu-tabpanel">Panel</TabsPanel>
+    <TabsPanel value="tab-1" className="eu-tabpanel">Feed settings</TabsPanel>
   </Tabs>);
 }
 
 function ToastDemo() {
   return (<div className="eu-toast" data-variant="emergency" role="status">
-    <span className="eu-toast-jp">非常事態</span>
-    <span className="eu-toast-msg">SYNC EXCEEDS 400%</span>
+    <span className="eu-toast-msg">Could not update the feed</span>
   </div>);
 }
 
 function ToggleGroupDemo() {
   const [channels, setChannels] = useState<string[]>(["01"]);
   return (<ToggleGroup multiple value={channels} onValueChange={setChannels} className="eu-toggle-group">
-    <Toggle value="01" className="eu-toggle">01 AMYGDALA</Toggle>
-    <Toggle value="05" className="eu-toggle">05 A10 SYNAPSE</Toggle>
+    <Toggle value="01" className="eu-toggle">Feed A</Toggle>
+    <Toggle value="05" className="eu-toggle">Feed B</Toggle>
   </ToggleGroup>);
 }
 
 function TooltipDemo() {
   return (<Tooltip>
-    <TooltipTrigger className="eu-btn">A.T. FIELD</TooltipTrigger>
+    <TooltipTrigger className="eu-btn">Refresh feed</TooltipTrigger>
     <TooltipContent className="eu-tooltip" sideOffset={8}>
-      Octagonal phase barrier.
+      Feeds also refresh every 4 hours.
     </TooltipContent>
   </Tooltip>);
 }

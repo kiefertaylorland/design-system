@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { CatalogFX, examples } from "./examples";
 import { EvaThemeProvider, type EvaTheme } from "./upstream/theme";
@@ -18,10 +18,22 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
+type ExampleName = (typeof examples)[number][0];
+
+// The open component lives in the URL hash, so it can be linked to and survives a refresh.
+function subscribeToHash(onChange: () => void) {
+  addEventListener("hashchange", onChange);
+  return () => removeEventListener("hashchange", onChange);
+}
+function selectedFromHash(): ExampleName {
+  const hash = location.hash.slice(1);
+  return examples.find(([name]) => name === hash)?.[0] ?? "stat-tile";
+}
+
 function Catalog() {
   const theme: EvaTheme = "original";
   const effects = useSyncExternalStore(subscribe, () => document.documentElement.dataset.evaFx === "on");
-  const [selected, setSelected] = useState<(typeof examples)[number][0]>("stat-tile");
+  const selected = useSyncExternalStore(subscribeToHash, selectedFromHash);
   const Demo = examples.find(([name]) => name === selected)![1];
 
   useEffect(() => {
@@ -36,7 +48,6 @@ function Catalog() {
         </header>
         <div className="kl-panel-face">
           <h1>Evangelion UI</h1>
-          <p className="kl-readout">Original · {examples.length} components</p>
           <ul className="eva-palette" aria-label="Original color tokens">
             {["ink", "accent", "ok", "alert", "muted"].map(token =>
               <li key={token} style={{ borderColor: `var(--eva-${token})` }}>{token}</li>)}
@@ -47,7 +58,7 @@ function Catalog() {
             <ul className="eva-catalog__index">
               {examples.map(([name]) => (
                 <li key={name}>
-                  <button type="button" aria-pressed={name === selected} onClick={() => setSelected(name)}>
+                  <button type="button" aria-pressed={name === selected} onClick={() => { location.hash = name; }}>
                     {name.replaceAll("-", " ")}
                   </button>
                 </li>

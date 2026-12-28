@@ -24,18 +24,19 @@ body { margin: 0; background: var(--eva-bg); color: var(--eva-ink); }
   width: 100%;
   min-height: 2.75rem;
   overflow-wrap: anywhere;
-  border: 1px solid var(--eva-line);
-  background: var(--eva-surface);
+  border: 0;
+  background: transparent;
   color: var(--eva-ink);
-  font: 0.875rem var(--eva-mono);
+  font: 0.875rem var(--site-sans);
   text-align: start;
   padding: 0.5rem;
   text-transform: capitalize;
   cursor: pointer;
 }
-.eva-catalog__index button[aria-pressed="true"] { background: var(--eva-accent); color: var(--eva-accent-ink); font-weight: 700; }
+.eva-catalog__index button:hover { background: var(--eva-raised); }
+.eva-catalog__index button[aria-pressed="true"] { background: var(--eva-accent); color: var(--eva-accent-ink); }
 .eva-catalog__demo { min-width: 0; align-self: start; }
-.eva-catalog__demo h2 { margin-top: 0; text-transform: capitalize; }
+:root[data-eva-theme] .eva-catalog__demo h2 { margin-top: 0; text-transform: capitalize; }
 .eva-catalog__demo a { color: var(--eva-accent); }
 :focus-visible { outline: 2px solid var(--eva-accent); outline-offset: 3px; }
 [data-eva-fx="off"] :is(.eva-catalog *, .eu-dialog, .eu-dialog-backdrop) { animation: none !important; }
@@ -46,15 +47,9 @@ body { margin: 0; background: var(--eva-bg); color: var(--eva-ink); }
   .eva-catalog__index button { height: 100%; }
 }
 .eva-catalog .kl-panel-face { padding-block: 1.5rem; }
-.eva-catalog .kl-panel-face h1 { margin: 0; }
+.eva-catalog .kl-panel-face h1 { margin: 0 0 1.5rem; }
 .eva-palette { list-style: none; padding: 0; display: flex; gap: .75rem; flex-wrap: wrap; margin: 0; }
 .eva-palette li { border-top: .5rem solid; flex: 1 0 4rem; padding-top: .5rem; font: .875rem var(--site-mono); }
-.eva-catalog__index { counter-reset: instrument; }
-.eva-catalog__index button::before {
-  counter-increment: instrument;
-  content: counter(instrument, decimal-leading-zero) " / " / "";
-  opacity: .85;
-}
 @media (min-width: 49rem) {
   .eva-catalog__workspace nav { max-height: 75vh; overflow: auto; scrollbar-color: var(--eva-accent) var(--eva-surface); }
 }
